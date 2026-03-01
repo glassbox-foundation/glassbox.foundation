@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>The Glassbox Manifesto | Your Data. Your Life. Your Terms.</title>
+    <meta name="description" content="The Glassbox Manifesto - a declaration for human data sovereignty, ethical AI certification, and personal intelligence systems.">
+    <meta name="keywords" content="AI Governance, Data Sovereignty, Personal AI, Ethical Data Broker, DAO, Compute-to-Data, Glassbox, Manifesto">
+    <meta name="author" content="Glassbox Foundation">
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:title" content="The Glassbox Manifesto">
+    <meta property="og:description" content="Your Data. Your Life. Your Terms. A declaration for human data sovereignty and ethical AI.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://glassbox.foundation/manifesto/">
+    <meta property="og:site_name" content="Glassbox Foundation">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="The Glassbox Manifesto">
+    <meta name="twitter:description" content="Your Data. Your Life. Your Terms.">
+
+    <link rel="canonical" href="https://glassbox.foundation/manifesto/">
+
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300F0FF' stroke-width='2'><path d='M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z'/><path d='M3.27 6.96 12 12.01l8.73-5.05'/><path d='M12 22.08V12'/></svg>">
+
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('consent', 'default', {
+            'ad_storage': 'denied',
+            'ad_user_data': 'denied',
+            'ad_personalization': 'denied',
+            'analytics_storage': 'denied',
+            'wait_for_update': 500
+        });
+    </script>
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-MLF7G8FV');</script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --c-obsidian: #05080F;
+            --c-void: #0B0F19;
+            --c-surface: #121826;
+            --c-border: rgba(240, 244, 248, 0.08);
+            --c-teal: #00F0FF;
+            --c-teal-glow: rgba(0, 240, 255, 0.4);
+            --c-purple: #7B61FF;
+            --c-purple-glow: rgba(123, 97, 255, 0.4);
+            --c-white: #F0F4F8;
+            --c-grey: #94A3B8;
+            --font-display: 'Space Grotesk', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            --header-h: 70px;
+            --container-w: 800px;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        html { scroll-behavior: smooth; font-size: 100%; }
+        body { background-color: var(--c-obsidian); color: var(--c-white); font-family: var(--font-body); line-height: 1.7; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+
+        .text-mono { font-family: var(--font-mono); letter-spacing: 0.05em; text-transform: uppercase; }
+        .text-teal { color: var(--c-teal); }
+        .text-purple { color: var(--c-purple); }
+
+        .navbar { position: fixed; top: 0; left: 0; width: 100%; height: var(--header-h); z-index: 1000; background: rgba(5, 8, 15, 0.8); backdrop-filter: blur(16px); border-bottom: 1px solid var(--c-border); }
+        .navbar__inner { display: flex; justify-content: space-between; align-items: center; height: 100%; max-width: 1280px; margin: 0 auto; padding: 0 1rem; }
+        .logo { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; color: var(--c-white); font-family: var(--font-display); font-weight: 700; font-size: 1.125rem; letter-spacing: -0.02em; }
+        .nav-links { display: none; }
+        @media (min-width: 1024px) {
+            .nav-links { display: flex; gap: 2rem; }
+            .nav-link { color: var(--c-grey); text-decoration: none; font-size: 0.875rem; transition: color 0.2s; }
+            .nav-link:hover { color: var(--c-teal); }
+        }
+        .btn { display: inline-flex; align-items: center; justify-content: center; padding: 1rem 1.5rem; font-family: var(--font-mono); font-size: 0.875rem; font-weight: 600; text-decoration: none; border-radius: 4px; transition: all 0.3s ease; cursor: pointer; gap: 0.75rem; white-space: nowrap; border: 1px solid transparent; }
+        .btn--primary { background: rgba(0, 240, 255, 0.05); border-color: var(--c-teal); color: var(--c-teal); box-shadow: 0 0 15px rgba(0, 240, 255, 0.1); }
+        .btn--primary:hover { background: rgba(0, 240, 255, 0.15); box-shadow: 0 0 30px rgba(0, 240, 255, 0.3); transform: translateY(-2px); }
+        .btn--secondary { background: transparent; border-color: var(--c-border); color: var(--c-white); }
+        .btn--secondary:hover { border-color: var(--c-white); background: rgba(255, 255, 255, 0.05); }
+
+        .manifesto { max-width: var(--container-w); margin: 0 auto; padding: calc(var(--header-h) + 3rem) 1.5rem 4rem; }
+
+        .manifesto__header { text-align: center; margin-bottom: 4rem; padding-bottom: 3rem; border-bottom: 1px solid var(--c-border); }
+        .manifesto__badge { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.25rem 0.75rem; background: rgba(123, 97, 255, 0.1); border: 1px solid rgba(123, 97, 255, 0.3); border-radius: 100px; color: var(--c-purple); font-family: var(--font-mono); font-size: 0.75rem; margin-bottom: 1.5rem; }
+        .manifesto__title { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.25rem, 5vw, 3.5rem); line-height: 1.1; letter-spacing: -0.03em; margin-bottom: 1rem; }
+        .manifesto__subtitle { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.25rem, 2.5vw, 1.75rem); color: var(--c-grey); line-height: 1.3; margin-bottom: 2rem; }
+
+        .tldr { display: grid; gap: 1rem; padding: 1.5rem; background: rgba(18, 24, 38, 0.5); border: 1px solid var(--c-border); border-radius: 4px; margin-top: 2rem; text-align: left; }
+        @media (min-width: 600px) { .tldr { grid-template-columns: repeat(3, 1fr); } }
+        .tldr-label { font-family: var(--font-mono); font-size: 0.75rem; color: var(--c-teal); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.25rem; }
+        .tldr-text { font-size: 0.875rem; color: var(--c-grey); margin: 0; }
+
+        .manifesto__section { margin-bottom: 3.5rem; }
+        .manifesto__section-number { font-family: var(--font-mono); font-size: 0.75rem; color: var(--c-teal); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.75rem; display: block; }
+        .manifesto__section h2 { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 1.5rem; }
+        .manifesto__section p { color: var(--c-grey); font-size: 1.0625rem; line-height: 1.8; margin-bottom: 1.25rem; max-width: none; }
+        .manifesto__section p strong { color: var(--c-white); font-weight: 600; }
+        .manifesto__section ul, .manifesto__section ol { color: var(--c-grey); font-size: 1.0625rem; line-height: 1.8; margin-bottom: 1.25rem; padding-left: 1.5rem; }
+        .manifesto__section li { margin-bottom: 0.75rem; }
+        .manifesto__section li strong { color: var(--c-white); }
+
+        .manifesto__divider { width: 60px; height: 1px; background: linear-gradient(90deg, var(--c-teal), var(--c-purple)); margin: 3rem auto; opacity: 0.5; }
+
+        .manifesto__highlight { background: rgba(0, 240, 255, 0.03); border-left: 3px solid var(--c-teal); padding: 1.5rem 2rem; margin: 2rem 0; border-radius: 0 4px 4px 0; }
+        .manifesto__highlight p { color: var(--c-white); font-size: 1.125rem; margin: 0; line-height: 1.7; }
+
+        .manifesto__warning { background: rgba(123, 97, 255, 0.03); border-left: 3px solid var(--c-purple); padding: 1.5rem 2rem; margin: 2rem 0; border-radius: 0 4px 4px 0; }
+        .manifesto__warning p { margin-bottom: 0.75rem; }
+        .manifesto__warning p:last-child { margin-bottom: 0; }
+
+        .manifesto__cta { text-align: center; padding: 4rem 0 2rem; border-top: 1px solid var(--c-border); margin-top: 4rem; }
+        .manifesto__cta h2 { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.5rem, 3vw, 2.25rem); margin-bottom: 1rem; }
+        .manifesto__cta p { color: var(--c-grey); font-size: 1.0625rem; margin: 0 auto 2rem; max-width: 50ch; }
+
+        .manifesto__footer { text-align: center; padding-top: 2rem; margin-top: 2rem; color: var(--c-grey); font-size: 0.875rem; font-style: italic; }
+
+        .progress-bar { position: fixed; top: var(--header-h); left: 0; width: 0%; height: 2px; background: linear-gradient(90deg, var(--c-teal), var(--c-purple)); z-index: 999; transition: width 0.1s linear; }
+
+        footer { border-top: 1px solid var(--c-border); padding: 3rem 0; background: var(--c-obsidian); margin-top: 3rem; }
+        .footer-inner { max-width: 1280px; margin: 0 auto; padding: 0 1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+        .footer-inner p { font-size: 0.75rem; color: var(--c-grey); margin: 0; }
+        .footer-inner a { color: var(--c-white); text-decoration: none; font-size: 0.875rem; }
+        .footer-inner a:hover { color: var(--c-teal); }
+
+        #cookie-banner { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(18, 24, 38, 0.95); backdrop-filter: blur(12px); border-top: 1px solid var(--c-teal); padding: 1.5rem; z-index: 9999; transform: translateY(100%); opacity: 0; transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1); display: none; }
+        #cookie-banner.visible { transform: translateY(0); opacity: 1; display: block; }
+        .banner-content { max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 1.5rem; }
+        @media (min-width: 768px) { .banner-content { flex-direction: row; align-items: center; justify-content: space-between; } .banner-text { flex: 1; margin-right: 2rem; } }
+        .banner-text h4 { font-family: var(--font-display); font-size: 1.125rem; margin-bottom: 0.5rem; color: var(--c-white); }
+        .banner-text p { font-size: 0.875rem; margin-bottom: 0; color: var(--c-grey); line-height: 1.5; }
+        .banner-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+
+        #cookie-modal { position: fixed; inset: 0; background: rgba(5, 8, 15, 0.8); backdrop-filter: blur(5px); z-index: 10000; display: none; align-items: center; justify-content: center; padding: 1rem; opacity: 0; transition: opacity 0.3s ease; }
+        #cookie-modal.visible { display: flex; opacity: 1; }
+        .modal-content { background: var(--c-surface); border: 1px solid var(--c-border); border-radius: 8px; width: 100%; max-width: 600px; padding: 2rem; box-shadow: 0 0 40px rgba(0, 0, 0, 0.5); transform: scale(0.95); transition: transform 0.3s ease; }
+        #cookie-modal.visible .modal-content { transform: scale(1); }
+        .cookie-option { display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--c-border); border-radius: 4px; margin-bottom: 0.75rem; }
+        .toggle-switch { position: relative; display: inline-block; width: 44px; height: 24px; }
+        .toggle-switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: var(--c-grey); transition: .4s; border-radius: 24px; }
+        .slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%; }
+        input:checked + .slider { background-color: var(--c-teal); }
+        input:disabled + .slider { opacity: 0.5; cursor: not-allowed; }
+        input:checked + .slider:before { transform: translateX(20px); }
+    </style>
+</head>
+<body>
+
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MLF7G8FV" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+    <div class="progress-bar" id="progress-bar"></div>
+
+    <nav class="navbar">
+        <div class="navbar__inner">
+            <a href="/" class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--c-teal); margin-right: 10px;">
+                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                    <path d="M3.27 6.96 12 12.01l8.73-5.05"></path>
+                    <path d="M12 22.08V12"></path>
+                </svg>
+                glassbox.foundation
+            </a>
+            <div class="nav-links">
+                <a href="/#architecture" class="nav-link">Architecture</a>
+                <a href="/#how-it-works" class="nav-link">How It Works</a>
+                <a href="/#principles" class="nav-link">Principles</a>
+                <a href="/manifesto/" class="nav-link" style="color: var(--c-teal);">Manifesto</a>
+            </div>
+        </div>
+    </nav>
+
+    <article class="manifesto">
+
+        <header class="manifesto__header">
+            <div class="manifesto__badge">MANIFESTO</div>
+            <h1 class="manifesto__title">The Glassbox Manifesto</h1>
+            <p class="manifesto__subtitle">Your Data. Your Life. <span class="text-teal">Your Terms.</span></p>
+
+            <div class="tldr">
+                <div>
+                    <div class="tldr-label">ACUS</div>
+                    <p class="tldr-text">A personal AI pod under your control.</p>
+                </div>
+                <div>
+                    <div class="tldr-label">Glassbox</div>
+                    <p class="tldr-text">Certification + licensing + settlement.</p>
+                </div>
+                <div>
+                    <div class="tldr-label">Compute-to-Data</div>
+                    <p class="tldr-text">Models come to the data. Data doesn't leave.</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Section I -->
+        <div class="manifesto__section">
+            <span class="manifesto__section-number">Section I</span>
+            <h2>The Broken Promise</h2>
+            <p>The internet was supposed to empower individuals. Instead, it built the most efficient extraction machine in history.</p>
+            <p>Every heartbeat tracked by your watch, every photo of your child, every late-night search about your health - captured, packaged, and sold. Not to serve you. To train machines you have no say over.</p>
+            <p>The largest AI companies in the world are built on human lives. They collected data under vague consent. They profited without sharing. And now they're running out of public data to scrape - so they're coming for what's left: the private, intimate details of human existence.</p>
+            <p><strong>This is not a technology problem. This is an ownership problem.</strong></p>
+        </div>
+
+        <div class="manifesto__divider"></div>
+
+        <!-- Section II -->
+        <div class="manifesto__section">
+            <span class="manifesto__section-number">Section II</span>
+            <h2>The Simple Truth</h2>
+
+            <div class="manifesto__highlight">
+                <p><strong>You are the most valuable dataset that has ever existed.</strong></p>
+            </div>
+
+            <p>No synthetic data can replace the real texture of a human life - your decisions, your relationships, your mistakes, your growth. From the moment you were born, you began generating information that is uniquely, irreplaceably yours.</p>
+            <p>But right now, you don't control it. Corporations do. Platforms do. Algorithms do. You are a passenger in your own story.</p>
+            <p><strong>We believe this must change.</strong></p>
+        </div>
+
+        <div class="manifesto__divider"></div>
+
+        <!-- Section III -->
+        <div class="manifesto__section">
+            <span class="manifesto__section-number">Section III</span>
+            <h2>The Vision</h2>
+            <p>Imagine a world where every person, from birth, has a personal intelligence system.</p>
+            <p>Not a social media profile. Not a cloud account someone else controls. A sovereign space - your own AI that understands your life, protects your data, and works for you.</p>
+            <ul>
+                <li>It monitors your health to <strong>reduce preventable risk and surface patterns early</strong> - not to sell you pills.</li>
+                <li>It tracks your finances to <strong>build your freedom</strong> - not to push you products.</li>
+                <li>It remembers your relationships, your values, your goals - because they matter to <strong>you</strong>, not to an advertiser.</li>
+                <li>It organizes your habits, decisions, and daily plans into a system that learns <strong>with</strong> you, not about you.</li>
+            </ul>
+
+            <div class="manifesto__highlight">
+                <p><strong>This system already exists. We are building it.</strong></p>
+            </div>
+
+            <p>ACUS is a personal AI server that collects, processes, and protects the data of your life. It runs on your terms. The data stays under your control.</p>
+            <p>But personal sovereignty is not enough. In a world where AI shapes everything - from what you see to what you believe - you also need a voice in how AI behaves. Not as a consumer. As a citizen.</p>
+        </div>
+
+        <div class="manifesto__divider"></div>
+
+        <!-- Section IV -->
+        <div class="manifesto__section">
+            <span class="manifesto__section-number">Section IV</span>
+            <h2>The Bridge</h2>
+            <p>This is where Glassbox Foundation enters.</p>
+            <p>To understand the architecture, think of it in three parts:</p>
+            <ul>
+                <li><strong>ACUS</strong> = your device, your server. It holds your data and runs your personal AI.</li>
+                <li><strong>Glassbox</strong> = the standards body. It manages certification, licensing policies, and settlement between data owners and AI companies.</li>
+                <li><strong>Compute-to-Data</strong> = the method. AI models travel to your data, learn from it, and leave. Workloads are signed and run inside attested secure enclaves with least-privilege access. Your raw data never moves.</li>
+            </ul>
+            <p>Glassbox never stores your personal data. It brokers policies, certification, and settlement - while computation happens where your data lives.</p>
+            <p>Here is what Glassbox ensures:</p>
+            <ol>
+                <li><strong>Only certified AI gets access.</strong> Companies must pass certification before they can request data. Certification requirements include: independent security audit, a public model governance report, explicit prohibited-use declarations (no military, no surveillance without consent), an impact assessment, and a binding enforcement mechanism with financial penalties for violations.</li>
+                <li><strong>You set the rules.</strong> Through democratic governance, you participate in defining what values AI systems must follow. Expert guilds - verified professionals in medicine, law, ethics - set domain-specific standards. Users hold veto power over changes that affect their data categories. Governance uses quadratic voting and delegation to prevent plutocracy - one person's voice matters regardless of how many tokens they hold.</li>
+                <li><strong>You can get paid.</strong> When an AI model trains on your data, you receive a data dividend. Dividends depend on demand, data category, and your opt-in choices. There are no guaranteed returns - this is not a financial product. You may also choose to share nothing and owe no one an explanation.</li>
+                <li><strong>Your data stays home.</strong> Through Trusted Execution Environments and federated learning, models learn from your data without seeing it in raw form. The model travels. Your secrets don't.</li>
+            </ol>
+        </div>
+
+        <div class="manifesto__divider"></div>
+
+        <!-- Section V -->
+        <div class="manifesto__section">
+            <span class="manifesto__section-number">Section V</span>
+            <h2>How It Works</h2>
+            <p>Five steps from installation to impact:</p>
+            <ol>
+                <li><strong>Install your ACUS pod.</strong> Set up your personal AI server - self-hosted or in a trusted cloud. Connect your health devices, calendar, financial tools. Your data begins accumulating under your control.</li>
+                <li><strong>Choose what to share.</strong> Opt in per data category: health, financial behavior, daily habits, relationships - or nothing at all. Zero-share is always an option. Each category has independent consent settings.</li>
+                <li><strong>Join the governance.</strong> Participate in the Glassbox DAO - vote on certification standards, delegate to expert guilds, or simply observe. Your participation shapes which AI companies qualify for access.</li>
+                <li><strong>AI companies apply.</strong> Certified companies submit data requests through Glassbox. The protocol checks their certification status, matches their needs with willing data owners, and issues a smart license.</li>
+                <li><strong>Compute-to-Data runs.</strong> The AI model enters your secure environment, trains on your data locally, and extracts only aggregated gradients. Your raw data never leaves. You receive your data dividend. The cycle repeats.</li>
+            </ol>
+        </div>
+
+        <div class="manifesto__divider"></div>
+
+        <!-- Section VI -->
+        <div class="manifesto__section">
+            <span class="manifesto__section-number">Section VI</span>
+            <h2>Why Now</h2>
+            <p>Three forces are converging:</p>
+            <p><strong>AI hunger.</strong> Large language models have consumed most of the public internet. The next frontier is private human data - health records, financial behavior, personal journals, family histories. Someone will broker access to this data. The question is: who?</p>
+            <p><strong>Regulatory awakening.</strong> The EU AI Act, GDPR, and emerging data sovereignty laws are creating a legal framework that favors the individual. Governments are looking for infrastructure that makes personal data rights real, not theoretical.</p>
+            <p><strong>Technical readiness.</strong> Trusted Execution Environments, federated learning, and blockchain governance have matured enough to make this viable. The pipes exist. What's missing is the institution.</p>
+            <p><strong>Glassbox is that institution.</strong></p>
+        </div>
+
+        <div class="manifesto__divider"></div>
+
+        <!-- Section VII -->
+        <div class="manifesto__section">
+            <span class="manifesto__section-number">Section VII</span>
+            <h2>The Principles</h2>
+            <ol>
+                <li><strong>Data is birthright.</strong> Every human being should have practical control and enforceable rights over the data generated by their existence - regardless of how local law defines "ownership." This is not a feature. It is a foundation.</li>
+                <li><strong>Sovereignty before profit.</strong> No amount of money justifies losing control over your own information. Monetization is a right, not an obligation.</li>
+                <li><strong>Transparency is the price of entry.</strong> Any AI system seeking access to human data must be auditable - open governance reports, public prohibited-use lists, verifiable compliance. Black boxes do not get keys.</li>
+                <li><strong>Governance belongs to people.</strong> The rules that shape AI behavior should be written by the humans whose lives are affected - through expert guilds, community votes, and enforceable veto rights - not by the companies that profit from them.</li>
+                <li><strong>Simplicity is strength.</strong> You should not need to understand blockchain to own your data. The technology must be invisible. The benefit must be obvious.</li>
+                <li><strong>Start small, think long.</strong> We begin with one server, one person, one life made better. We end with a global infrastructure for human data sovereignty. Every journey between those points is walked one step at a time.</li>
+            </ol>
+        </div>
+
+        <div class="manifesto__divider"></div>
+
+        <!-- Section VIII -->
+        <div class="manifesto__section">
+            <span class="manifesto__section-number">Section VIII</span>
+            <h2>What We Know We Can't Solve Yet</h2>
+            <p>No privacy technology is perfect. We believe honesty about limitations builds more trust than false promises.</p>
+
+            <div class="manifesto__warning">
+                <p><strong>What we mitigate:</strong> Direct data exposure (through Compute-to-Data and TEEs), unauthorized access (through certification and smart licenses), misuse after training (through kill switches that revoke certification and block future data access). We can stop future access, but we can't retroactively remove what a model has already learned.</p>
+                <p><strong>What we can't fully eliminate today:</strong> Model inversion attacks (reconstructing training data from model outputs), membership inference (detecting whether a specific person's data was used), and side-channel leaks from execution environments. These are active research areas across the industry.</p>
+                <p><strong>Our commitment:</strong> All core infrastructure is open-source and subject to independent security audits. We run a bug bounty program. We publish threat model updates as the technology evolves. When we discover a new risk, we disclose it.</p>
+            </div>
+        </div>
+
+        <div class="manifesto__divider"></div>
+
+        <!-- Section IX -->
+        <div class="manifesto__section">
+            <span class="manifesto__section-number">Section IX</span>
+            <h2>What Exists Today</h2>
+            <p><strong>This is not a whitepaper dream.</strong></p>
+            <p>ACUS - the personal AI server - is live. It tracks health metrics, daily habits, financial decisions, and personal relationships for its first user. It integrates with calendars, fitness devices, and communication tools. It runs on a private server with encrypted backups. The dashboard is accessible, the data is structured, the system learns.</p>
+            <p>Glassbox Foundation is registered as a DAO LLC. Its governance framework, certification process, and economic model are documented. The first vertical - rare disease data licensing - is designed and ready for pilot.</p>
+            <p>The website is live at glassbox.foundation. Grant funding is secured through Arbitrum DAO.</p>
+            <p>Glassbox is designed to interoperate with existing data infrastructure - including networks like Vana - adding an ethical governance layer that the marketplace alone cannot provide.</p>
+            <p><strong>We are not asking you to believe in a concept. We are asking you to join a system that is already running.</strong></p>
+        </div>
+
+        <div class="manifesto__divider"></div>
+
+        <!-- Section X -->
+        <div class="manifesto__section">
+            <span class="manifesto__section-number">Section X</span>
+            <h2>The Invitation</h2>
+            <p>If you believe that your data should work for you, not against you - you belong here.</p>
+            <p>If you believe that AI should serve humanity on humanity's terms - you belong here.</p>
+            <p>If you are a developer, a researcher, a patient, a parent, a founder, or simply a human being who wants to stop being the product - you belong here.</p>
+
+            <div class="manifesto__highlight">
+                <p><strong>Own your data. Shape the AI. Live better.</strong></p>
+            </div>
+
+            <p>This is the Glassbox promise.</p>
+        </div>
+
+        <div class="manifesto__cta">
+            <h2>Ready to take control?</h2>
+            <p>Join the movement for human data sovereignty. Start with your own data.</p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <a href="/" class="btn btn--secondary">Back to Home</a>
+                <a href="mailto:pawel@acus.systems" class="btn btn--primary">Get in Touch</a>
+            </div>
+        </div>
+
+        <div class="manifesto__footer">
+            <p>Glassbox Foundation - 2026</p>
+            <p>glassbox.foundation</p>
+        </div>
+
+    </article>
+
+    <!-- Cookie Banner -->
+    <div id="cookie-banner">
+        <div class="banner-content">
+            <div class="banner-text">
+                <h4>We value your privacy</h4>
+                <p>We use cookies to enhance your browsing experience and analyze traffic. <a href="https://hackmd.io/@glassbox/privacypolicy" target="_blank" style="color: var(--c-teal); text-decoration: underline;">Learn more</a>.</p>
+            </div>
+            <div class="banner-actions">
+                <button id="accept-cookies" class="btn btn--primary">Accept All</button>
+                <button id="reject-cookies" class="btn btn--secondary">Reject</button>
+                <button id="customize-cookies" class="btn btn--secondary" style="border-style: dashed;">Customize</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="cookie-modal">
+        <div class="modal-content">
+            <h2 style="margin-bottom: 1rem;">Cookie Preferences</h2>
+            <p style="margin-bottom: 2rem;">Manage your cookie settings. Necessary cookies are always enabled.</p>
+            <div style="display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2rem;">
+                <div class="cookie-option">
+                    <div><strong style="display:block; color: var(--c-white);">Necessary</strong><span style="font-size: 0.8rem; color: var(--c-grey);">Required for the website to function.</span></div>
+                    <label class="toggle-switch"><input type="checkbox" checked disabled><span class="slider"></span></label>
+                </div>
+                <div class="cookie-option">
+                    <div><strong style="display:block; color: var(--c-white);">Analytics</strong><span style="font-size: 0.8rem; color: var(--c-grey);">Help us understand how you use the site.</span></div>
+                    <label class="toggle-switch"><input type="checkbox" id="cookie-analytics"><span class="slider"></span></label>
+                </div>
+                <div class="cookie-option">
+                    <div><strong style="display:block; color: var(--c-white);">Marketing</strong><span style="font-size: 0.8rem; color: var(--c-grey);">Personalized offers and ads.</span></div>
+                    <label class="toggle-switch"><input type="checkbox" id="cookie-marketing"><span class="slider"></span></label>
+                </div>
+            </div>
+            <div style="display: flex; gap: 1rem; justify-content: flex-end;">
+                <button id="close-modal" class="btn btn--text">Cancel</button>
+                <button id="save-preferences" class="btn btn--primary">Save Preferences</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-inner">
+            <p>&copy; 2026 Glassbox Foundation. All rights reserved.</p>
+            <div style="display: flex; gap: 1.5rem;">
+                <a href="/">Home</a>
+                <a href="https://paragraph.com/@glassboxfoundation">Paragraph</a>
+                <a href="https://hackmd.io/@glassbox/privacypolicy">Privacy</a>
+                <a href="https://github.com/pawel-wyszomirski">GitHub</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Reading progress bar
+        window.addEventListener('scroll', () => {
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrolled = (window.scrollY / docHeight) * 100;
+            document.getElementById('progress-bar').style.width = scrolled + '%';
+        });
+
+        // Cookie consent
+        document.addEventListener('DOMContentLoaded', () => {
+            const banner = document.getElementById('cookie-banner');
+            const modal = document.getElementById('cookie-modal');
+            const acceptBtn = document.getElementById('accept-cookies');
+            const rejectBtn = document.getElementById('reject-cookies');
+            const customizeBtn = document.getElementById('customize-cookies');
+            const savePreferencesBtn = document.getElementById('save-preferences');
+            const closeModalBtn = document.getElementById('close-modal');
+            const analyticsCheckbox = document.getElementById('cookie-analytics');
+            const marketingCheckbox = document.getElementById('cookie-marketing');
+            const COOKIE_CONSENT_KEY = 'glassbox_cookie_consent';
+
+            setTimeout(() => {
+                const consent = localStorage.getItem(COOKIE_CONSENT_KEY);
+                if (!consent) { banner.classList.add('visible'); }
+                else { updateGTM(JSON.parse(consent)); }
+            }, 1000);
+
+            function updateGTM(consent) {
+                gtag('consent', 'update', {
+                    'ad_storage': consent.marketing ? 'granted' : 'denied',
+                    'ad_user_data': consent.marketing ? 'granted' : 'denied',
+                    'ad_personalization': consent.marketing ? 'granted' : 'denied',
+                    'analytics_storage': consent.analytics ? 'granted' : 'denied'
+                });
+            }
+
+            function saveConsent(consent) {
+                localStorage.setItem(COOKIE_CONSENT_KEY, JSON.stringify(consent));
+                banner.classList.remove('visible');
+                modal.classList.remove('visible');
+                updateGTM(consent);
+            }
+
+            acceptBtn.addEventListener('click', () => { saveConsent({ necessary: true, analytics: true, marketing: true }); });
+            rejectBtn.addEventListener('click', () => { saveConsent({ necessary: true, analytics: false, marketing: false }); });
+            customizeBtn.addEventListener('click', () => { modal.classList.add('visible'); banner.classList.remove('visible'); });
+            closeModalBtn.addEventListener('click', () => { modal.classList.remove('visible'); banner.classList.add('visible'); });
+            savePreferencesBtn.addEventListener('click', () => { saveConsent({ necessary: true, analytics: analyticsCheckbox.checked, marketing: marketingCheckbox.checked }); });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Glassbox Foundation | Your Data. Your Life. Your Terms.</title>
+    <meta name="description" content="Glassbox Foundation builds the ethical governance layer for human data and AI. Own your data. Shape the AI. Live better.">
+    <meta name="keywords" content="AI Governance, Data Sovereignty, Personal AI, Ethical Data Broker, DAO, Compute-to-Data, Glassbox">
+    <meta name="author" content="Glassbox Foundation">
+    <meta name="robots" content="index, follow">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Glassbox Foundation",
+      "url": "https://glassbox.foundation",
+      "logo": "https://glassbox.foundation/logo.svg",
+      "description": "Ethical governance layer for human data and AI. Certification, licensing, and democratic data stewardship.",
+      "sameAs": [
+        "https://twitter.com/glassbox",
+        "https://github.com/glassbox"
+      ]
+    }
+    </script>
+
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300F0FF' stroke-width='2'><path d='M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z'/><path d='M3.27 6.96 12 12.01l8.73-5.05'/><path d='M12 22.08V12'/></svg>">
+
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('consent', 'default', {
+            'ad_storage': 'denied',
+            'ad_user_data': 'denied',
+            'ad_personalization': 'denied',
+            'analytics_storage': 'denied',
+            'wait_for_update': 500
+        });
+    </script>
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-MLF7G8FV');</script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --c-obsidian: #05080F;
+            --c-void: #0B0F19;
+            --c-surface: #121826;
+            --c-border: rgba(240, 244, 248, 0.08);
+            --c-teal: #00F0FF;
+            --c-teal-glow: rgba(0, 240, 255, 0.4);
+            --c-purple: #7B61FF;
+            --c-purple-glow: rgba(123, 97, 255, 0.4);
+            --c-white: #F0F4F8;
+            --c-grey: #94A3B8;
+            --font-display: 'Space Grotesk', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            --sp-xs: 0.5rem;
+            --sp-sm: 1rem;
+            --sp-md: 1.5rem;
+            --sp-lg: 3rem;
+            --sp-xl: 5rem;
+            --container-w: 1280px;
+            --header-h: 70px;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        html { scroll-behavior: smooth; font-size: 100%; }
+        body { background-color: var(--c-obsidian); color: var(--c-white); font-family: var(--font-body); line-height: 1.6; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+
+        h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 600; line-height: 1.1; letter-spacing: -0.03em; color: var(--c-white); }
+        h1 { font-size: clamp(2.25rem, 6vw, 4.5rem); }
+        h2 { font-size: clamp(1.75rem, 4vw, 3rem); }
+        h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
+        p { color: var(--c-grey); font-size: clamp(1rem, 1.1vw, 1.125rem); margin-bottom: var(--sp-md); max-width: 60ch; text-wrap: pretty; }
+
+        .text-mono { font-family: var(--font-mono); letter-spacing: 0.05em; text-transform: uppercase; }
+        .text-teal { color: var(--c-teal); }
+        .text-purple { color: var(--c-purple); }
+        .container { width: 100%; max-width: var(--container-w); margin: 0 auto; padding: 0 var(--sp-sm); }
+        section { padding: var(--sp-lg) 0; position: relative; overflow: hidden; }
+
+        .btn { display: inline-flex; align-items: center; justify-content: center; padding: 1rem 1.5rem; font-family: var(--font-mono); font-size: 0.875rem; font-weight: 600; text-decoration: none; border-radius: 4px; transition: all 0.3s ease; cursor: pointer; gap: 0.75rem; white-space: nowrap; border: 1px solid transparent; }
+        .btn--primary { background: rgba(0, 240, 255, 0.05); border-color: var(--c-teal); color: var(--c-teal); box-shadow: 0 0 15px rgba(0, 240, 255, 0.1); }
+        .btn--primary:hover { background: rgba(0, 240, 255, 0.15); box-shadow: 0 0 30px rgba(0, 240, 255, 0.3); transform: translateY(-2px); }
+        .btn--secondary { background: transparent; border-color: var(--c-border); color: var(--c-white); }
+        .btn--secondary:hover { border-color: var(--c-white); background: rgba(255, 255, 255, 0.05); }
+        .btn--text { background: transparent; border-color: transparent; color: var(--c-grey); padding: 0.5rem 1rem; }
+        .btn--text:hover { color: var(--c-white); text-decoration: underline; }
+
+        .navbar { position: fixed; top: 0; left: 0; width: 100%; height: var(--header-h); z-index: 1000; background: rgba(5, 8, 15, 0.8); backdrop-filter: blur(16px); border-bottom: 1px solid var(--c-border); }
+        .navbar__inner { display: flex; justify-content: space-between; align-items: center; height: 100%; }
+        .logo { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; color: var(--c-white); font-family: var(--font-display); font-weight: 700; font-size: 1.125rem; letter-spacing: -0.02em; }
+        .nav-links { display: none; }
+        @media (min-width: 1024px) {
+            .nav-links { display: flex; gap: 2rem; }
+            .nav-link { color: var(--c-grey); text-decoration: none; font-size: 0.875rem; transition: color 0.2s; }
+            .nav-link:hover { color: var(--c-teal); }
+        }
+
+        .hero { min-height: 100svh; display: flex; align-items: center; padding-top: var(--header-h); background: radial-gradient(circle at 50% 50%, rgba(11, 15, 25, 0) 0%, var(--c-obsidian) 100%), linear-gradient(to bottom, rgba(0,240,255,0.03) 1px, transparent 1px), linear-gradient(to right, rgba(0,240,255,0.03) 1px, transparent 1px); background-size: 100% 100%, 40px 40px, 40px 40px; }
+        .hero__grid { display: flex; flex-direction: column-reverse; gap: var(--sp-lg); }
+        @media (min-width: 1024px) { .hero__grid { display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: var(--sp-xl); } }
+        .hero__content { z-index: 2; }
+        .hero__badge { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.25rem 0.75rem; background: rgba(123, 97, 255, 0.1); border: 1px solid rgba(123, 97, 255, 0.3); border-radius: 100px; color: var(--c-purple); font-family: var(--font-mono); font-size: 0.75rem; margin-bottom: var(--sp-md); }
+        .hero__badge::before { content: ''; width: 6px; height: 6px; background: var(--c-purple); border-radius: 50%; box-shadow: 0 0 8px var(--c-purple); animation: pulse 2s infinite; }
+
+        .hero__visual { height: 350px; display: flex; align-items: center; justify-content: center; perspective: 1200px; position: relative; }
+        @media (min-width: 1024px) { .hero__visual { height: 600px; } }
+        .scene { width: 200px; height: 200px; position: relative; transform-style: preserve-3d; animation: float-and-rotate 20s linear infinite; }
+        @media (min-width: 1024px) { .scene { width: 300px; height: 300px; } }
+        .core { position: absolute; top: 50%; left: 50%; width: 80px; height: 80px; background: var(--c-teal); transform: translate(-50%, -50%) translateZ(0); border-radius: 12px; box-shadow: 0 0 60px var(--c-teal), 0 0 100px var(--c-purple); animation: core-pulse 3s ease-in-out infinite alternate; }
+        .cube { width: 100%; height: 100%; position: absolute; transform-style: preserve-3d; }
+        .face { position: absolute; width: 100%; height: 100%; border: 1px solid rgba(0, 240, 255, 0.3); background: rgba(0, 240, 255, 0.02); box-shadow: inset 0 0 30px rgba(0, 240, 255, 0.05); display: flex; align-items: center; justify-content: center; backface-visibility: visible; }
+        .face::after { content: ''; width: 80%; height: 80%; border: 1px dashed rgba(0, 240, 255, 0.1); }
+        .face-front { transform: rotateY(0deg) translateZ(100px); }
+        .face-back { transform: rotateY(180deg) translateZ(100px); }
+        .face-right { transform: rotateY(90deg) translateZ(100px); }
+        .face-left { transform: rotateY(-90deg) translateZ(100px); }
+        .face-top { transform: rotateX(90deg) translateZ(100px); }
+        .face-bottom { transform: rotateX(-90deg) translateZ(100px); }
+        @media (min-width: 1024px) {
+            .face-front { transform: rotateY(0deg) translateZ(150px); }
+            .face-back { transform: rotateY(180deg) translateZ(150px); }
+            .face-right { transform: rotateY(90deg) translateZ(150px); }
+            .face-left { transform: rotateY(-90deg) translateZ(150px); }
+            .face-top { transform: rotateX(90deg) translateZ(150px); }
+            .face-bottom { transform: rotateX(-90deg) translateZ(150px); }
+        }
+        .orbit { position: absolute; top: 50%; left: 50%; width: 140%; height: 140%; border: 1px solid rgba(123, 97, 255, 0.2); border-radius: 50%; transform: translate(-50%, -50%) rotateX(90deg); }
+        .orbit--1 { animation: spin 10s linear infinite; width: 160%; height: 160%; border-color: rgba(123, 97, 255, 0.1); }
+        .orbit--2 { animation: spin 15s linear infinite reverse; transform: translate(-50%, -50%) rotateY(90deg); }
+
+        @keyframes float-and-rotate { 0% { transform: rotateX(-20deg) rotateY(0deg); } 100% { transform: rotateX(-20deg) rotateY(360deg); } }
+        @keyframes core-pulse { 0% { transform: translate(-50%, -50%) scale(0.8); opacity: 0.8; } 100% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; } }
+        @keyframes spin { 0% { transform: translate(-50%, -50%) rotate(0deg); } 100% { transform: translate(-50%, -50%) rotate(360deg); } }
+        @keyframes pulse { 0% { opacity: 0.5; } 100% { opacity: 1; } }
+
+        .grid-3 { display: grid; gap: var(--sp-md); margin-top: var(--sp-lg); }
+        @media (min-width: 768px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
+        .card { background: rgba(18, 24, 38, 0.5); border: 1px solid var(--c-border); padding: var(--sp-md); border-radius: 4px; }
+
+        .grid-2 { display: grid; gap: var(--sp-md); margin-top: var(--sp-lg); }
+        @media (min-width: 768px) { .grid-2 { grid-template-columns: repeat(2, 1fr); } }
+
+        .tldr { display: grid; gap: 1rem; margin-top: 2rem; padding: 1.5rem; background: rgba(18, 24, 38, 0.5); border: 1px solid var(--c-border); border-radius: 4px; }
+        @media (min-width: 768px) { .tldr { grid-template-columns: repeat(3, 1fr); } }
+        .tldr-item { display: flex; gap: 0.75rem; align-items: flex-start; }
+        .tldr-label { font-family: var(--font-mono); font-size: 0.75rem; color: var(--c-teal); text-transform: uppercase; letter-spacing: 0.05em; }
+        .tldr-text { font-size: 0.875rem; color: var(--c-grey); margin: 0; }
+
+        .steps { display: grid; gap: 1rem; margin-top: var(--sp-lg); counter-reset: step; }
+        @media (min-width: 768px) { .steps { grid-template-columns: repeat(5, 1fr); } }
+        .step { background: rgba(18, 24, 38, 0.5); border: 1px solid var(--c-border); padding: 1.5rem; border-radius: 4px; counter-increment: step; position: relative; }
+        .step::before { content: counter(step, decimal-leading-zero); font-family: var(--font-mono); font-size: 2rem; color: rgba(255,255,255,0.08); font-weight: 700; display: block; margin-bottom: 0.75rem; }
+        .step h4 { font-size: 1rem; margin-bottom: 0.5rem; }
+        .step p { font-size: 0.8rem; margin: 0; }
+
+        .principles { display: grid; gap: 1rem; margin-top: var(--sp-lg); }
+        @media (min-width: 768px) { .principles { grid-template-columns: repeat(2, 1fr); } }
+        @media (min-width: 1024px) { .principles { grid-template-columns: repeat(3, 1fr); } }
+        .principle { background: var(--c-obsidian); border: 1px solid var(--c-border); padding: 1.5rem; transition: background 0.3s; }
+        .principle:hover { background: var(--c-surface); }
+        .principle h4 { font-size: 1rem; margin-bottom: 0.75rem; }
+        .principle p { font-size: 0.875rem; margin: 0; }
+
+        .cta-section { text-align: center; padding: var(--sp-xl) 0; }
+        .cta-section h2 { margin-bottom: var(--sp-md); }
+        .cta-section p { margin: 0 auto var(--sp-lg); }
+
+        footer { border-top: 1px solid var(--c-border); padding: var(--sp-lg) 0; background: var(--c-obsidian); margin-top: var(--sp-xl); }
+        .footer-grid { display: grid; gap: var(--sp-lg); }
+        @media (min-width: 768px) { .footer-grid { grid-template-columns: 2fr 1fr 1fr; } }
+
+        #cookie-banner { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(18, 24, 38, 0.95); backdrop-filter: blur(12px); border-top: 1px solid var(--c-teal); padding: 1.5rem; z-index: 9999; transform: translateY(100%); opacity: 0; transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1); display: none; }
+        #cookie-banner.visible { transform: translateY(0); opacity: 1; display: block; }
+        .banner-content { max-width: var(--container-w); margin: 0 auto; display: flex; flex-direction: column; gap: 1.5rem; }
+        @media (min-width: 768px) { .banner-content { flex-direction: row; align-items: center; justify-content: space-between; } .banner-text { flex: 1; margin-right: 2rem; } }
+        .banner-text h4 { font-size: 1.125rem; margin-bottom: 0.5rem; color: var(--c-white); }
+        .banner-text p { font-size: 0.875rem; margin-bottom: 0; color: var(--c-grey); line-height: 1.5; }
+        .banner-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+
+        #cookie-modal { position: fixed; inset: 0; background: rgba(5, 8, 15, 0.8); backdrop-filter: blur(5px); z-index: 10000; display: none; align-items: center; justify-content: center; padding: 1rem; opacity: 0; transition: opacity 0.3s ease; }
+        #cookie-modal.visible { display: flex; opacity: 1; }
+        .modal-content { background: var(--c-surface); border: 1px solid var(--c-border); border-radius: 8px; width: 100%; max-width: 600px; padding: 2rem; box-shadow: 0 0 40px rgba(0, 0, 0, 0.5); transform: scale(0.95); transition: transform 0.3s ease; }
+        #cookie-modal.visible .modal-content { transform: scale(1); }
+        .cookie-option { display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--c-border); border-radius: 4px; margin-bottom: 0.75rem; }
+        .toggle-switch { position: relative; display: inline-block; width: 44px; height: 24px; }
+        .toggle-switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: var(--c-grey); transition: .4s; border-radius: 24px; }
+        .slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%; }
+        input:checked + .slider { background-color: var(--c-teal); }
+        input:disabled + .slider { opacity: 0.5; cursor: not-allowed; }
+        input:checked + .slider:before { transform: translateX(20px); }
+    </style>
+</head>
+<body>
+
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MLF7G8FV" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+    <nav class="navbar">
+        <div class="container navbar__inner">
+            <a href="/" class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--c-teal); margin-right: 10px;">
+                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                    <path d="M3.27 6.96 12 12.01l8.73-5.05"></path>
+                    <path d="M12 22.08V12"></path>
+                </svg>
+                glassbox.foundation
+            </a>
+            <div class="nav-links">
+                <a href="#architecture" class="nav-link">Architecture</a>
+                <a href="#how-it-works" class="nav-link">How It Works</a>
+                <a href="#principles" class="nav-link">Principles</a>
+                <a href="/manifesto/" class="nav-link" style="color: var(--c-teal);">Manifesto</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container hero__grid">
+            <div class="hero__content">
+                <div class="hero__badge">ETHICAL DATA GOVERNANCE</div>
+                <h1>Your Data. Your Life. <span class="text-teal">Your Terms.</span></h1>
+                <p>
+                    Glassbox Foundation builds the ethical governance layer for human data and AI. We never store your data. We broker policies, certification, and settlement - while computation happens where your data lives.
+                </p>
+
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                    <a href="/manifesto/" class="btn btn--primary">
+                        Read the Manifesto
+                    </a>
+                    <a href="#how-it-works" class="btn btn--secondary">
+                        How It Works
+                    </a>
+                </div>
+
+                <div class="tldr" style="margin-top: 2rem;">
+                    <div class="tldr-item">
+                        <div>
+                            <div class="tldr-label">ACUS</div>
+                            <p class="tldr-text">A personal AI pod under your control.</p>
+                        </div>
+                    </div>
+                    <div class="tldr-item">
+                        <div>
+                            <div class="tldr-label">Glassbox</div>
+                            <p class="tldr-text">Certification + licensing + settlement.</p>
+                        </div>
+                    </div>
+                    <div class="tldr-item">
+                        <div>
+                            <div class="tldr-label">Compute-to-Data</div>
+                            <p class="tldr-text">Models come to the data. Data doesn't leave.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero__visual">
+                <div class="scene">
+                    <div class="orbit orbit--1"></div>
+                    <div class="orbit orbit--2"></div>
+                    <div class="cube">
+                        <div class="face face-front"></div>
+                        <div class="face face-back"></div>
+                        <div class="face face-right"></div>
+                        <div class="face face-left"></div>
+                        <div class="face face-top"></div>
+                        <div class="face face-bottom"></div>
+                        <div class="core"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="architecture" style="background-color: #0B0F19;">
+        <div class="container">
+            <h2 style="margin-bottom: 0.5rem;">The Architecture</h2>
+            <p>Three layers. One system. Your data stays home.</p>
+
+            <div class="grid-3">
+                <div class="card" style="border-top: 2px solid var(--c-teal);">
+                    <p class="text-mono" style="font-size: 0.75rem; color: var(--c-teal); margin-bottom: 1rem;">YOUR DEVICE</p>
+                    <h3>ACUS Pod</h3>
+                    <p style="font-size: 0.9rem; margin-top: 1rem;">Your personal AI server. It holds your health data, habits, finances, relationships - encrypted, on your hardware. The data never leaves.</p>
+                </div>
+                <div class="card" style="border-top: 2px solid var(--c-purple);">
+                    <p class="text-mono" style="font-size: 0.75rem; color: var(--c-purple); margin-bottom: 1rem;">THE INSTITUTION</p>
+                    <h3>Glassbox DAO</h3>
+                    <p style="font-size: 0.9rem; margin-top: 1rem;">The standards body. Expert Guilds certify AI companies. Democratic governance sets ethical rules. Kill switches enforce compliance.</p>
+                </div>
+                <div class="card" style="border-top: 2px solid var(--c-white);">
+                    <p class="text-mono" style="font-size: 0.75rem; color: var(--c-grey); margin-bottom: 1rem;">THE METHOD</p>
+                    <h3>Compute-to-Data</h3>
+                    <p style="font-size: 0.9rem; margin-top: 1rem;">AI models travel to your data inside attested secure enclaves. They learn, they leave. Your raw data never moves. The model travels. Your secrets don't.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="how-it-works" style="background: linear-gradient(180deg, var(--c-obsidian) 0%, var(--c-surface) 50%, var(--c-obsidian) 100%);">
+        <div class="container">
+            <h2>How It Works</h2>
+            <p>Five steps from installation to impact.</p>
+
+            <div class="steps">
+                <div class="step">
+                    <h4 class="text-teal">Install</h4>
+                    <p>Set up your ACUS pod. Connect health devices, calendar, financial tools. Your data accumulates under your control.</p>
+                </div>
+                <div class="step">
+                    <h4>Choose</h4>
+                    <p>Opt in per data category: health, financial, habits - or nothing. Zero-share is always an option. Each category has independent consent.</p>
+                </div>
+                <div class="step">
+                    <h4>Govern</h4>
+                    <p>Join the Glassbox DAO. Vote on certification standards, delegate to expert guilds, or simply observe. Your voice shapes which AI qualifies.</p>
+                </div>
+                <div class="step">
+                    <h4 class="text-purple">License</h4>
+                    <p>Certified AI companies submit data requests. The protocol checks their certification, matches needs with willing owners, issues a smart license.</p>
+                </div>
+                <div class="step">
+                    <h4 class="text-teal">Compute</h4>
+                    <p>The AI model enters your secure environment, trains locally, extracts only gradients. Your data stays. You receive your data dividend.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="principles">
+        <div class="container">
+            <h2>The Principles</h2>
+            <p>Six commitments that define Glassbox.</p>
+
+            <div class="principles">
+                <div class="principle">
+                    <h4><span class="text-teal">01</span> Data is Birthright</h4>
+                    <p>Every human being should have practical control and enforceable rights over the data generated by their existence.</p>
+                </div>
+                <div class="principle">
+                    <h4><span class="text-teal">02</span> Sovereignty Before Profit</h4>
+                    <p>No amount of money justifies losing control over your own information. Monetization is a right, not an obligation.</p>
+                </div>
+                <div class="principle">
+                    <h4><span class="text-teal">03</span> Transparency is the Price of Entry</h4>
+                    <p>Any AI seeking access to human data must be auditable. Open governance reports, public prohibited-use lists, verifiable compliance.</p>
+                </div>
+                <div class="principle">
+                    <h4><span class="text-teal">04</span> Governance Belongs to People</h4>
+                    <p>Rules are written by the humans whose lives are affected - through expert guilds, community votes, and enforceable veto rights.</p>
+                </div>
+                <div class="principle">
+                    <h4><span class="text-teal">05</span> Simplicity is Strength</h4>
+                    <p>You should not need to understand blockchain to own your data. The technology must be invisible. The benefit must be obvious.</p>
+                </div>
+                <div class="principle">
+                    <h4><span class="text-teal">06</span> Start Small, Think Long</h4>
+                    <p>One server, one person, one life made better. Then a global infrastructure for human data sovereignty. One step at a time.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section style="background-color: #0B0F19;">
+        <div class="container">
+            <h2>What Exists Today</h2>
+            <p>This is not a whitepaper dream.</p>
+
+            <div class="grid-2">
+                <div class="card">
+                    <h3 class="text-teal" style="margin-bottom: 1rem;">ACUS Pod</h3>
+                    <p style="font-size: 0.9rem;">Live and running. Tracks health metrics, daily habits, financial decisions, and personal relationships. Integrates with calendars, fitness devices, and communication tools. Private server, encrypted backups.</p>
+                </div>
+                <div class="card">
+                    <h3 class="text-purple" style="margin-bottom: 1rem;">Glassbox Foundation</h3>
+                    <p style="font-size: 0.9rem;">Registered as DAO LLC. Governance framework, certification process, and economic model documented. First vertical - health data licensing - designed and ready for pilot. Grant funding secured through Arbitrum DAO.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container">
+            <h2>Own your data. Shape the AI. <span class="text-teal">Live better.</span></h2>
+            <p>If you believe that your data should work for you, not against you - you belong here.</p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <a href="/manifesto/" class="btn btn--primary">Read the Full Manifesto</a>
+                <a href="mailto:pawel@acus.systems" class="btn btn--secondary">Get in Touch</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cookie Banner -->
+    <div id="cookie-banner">
+        <div class="banner-content">
+            <div class="banner-text">
+                <h4>We value your privacy</h4>
+                <p>We use cookies to enhance your browsing experience and analyze traffic. <a href="https://hackmd.io/@glassbox/privacypolicy" target="_blank" style="color: var(--c-teal); text-decoration: underline;">Learn more</a>.</p>
+            </div>
+            <div class="banner-actions">
+                <button id="accept-cookies" class="btn btn--primary">Accept All</button>
+                <button id="reject-cookies" class="btn btn--secondary">Reject</button>
+                <button id="customize-cookies" class="btn btn--secondary" style="border-style: dashed;">Customize</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="cookie-modal">
+        <div class="modal-content">
+            <h2 style="margin-bottom: 1rem;">Cookie Preferences</h2>
+            <p style="margin-bottom: 2rem;">Manage your cookie settings. Necessary cookies are always enabled.</p>
+            <div style="display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2rem;">
+                <div class="cookie-option">
+                    <div><strong style="display:block; color: var(--c-white);">Necessary</strong><span style="font-size: 0.8rem; color: var(--c-grey);">Required for the website to function.</span></div>
+                    <label class="toggle-switch"><input type="checkbox" checked disabled><span class="slider"></span></label>
+                </div>
+                <div class="cookie-option">
+                    <div><strong style="display:block; color: var(--c-white);">Analytics</strong><span style="font-size: 0.8rem; color: var(--c-grey);">Help us understand how you use the site.</span></div>
+                    <label class="toggle-switch"><input type="checkbox" id="cookie-analytics"><span class="slider"></span></label>
+                </div>
+                <div class="cookie-option">
+                    <div><strong style="display:block; color: var(--c-white);">Marketing</strong><span style="font-size: 0.8rem; color: var(--c-grey);">Personalized offers and ads.</span></div>
+                    <label class="toggle-switch"><input type="checkbox" id="cookie-marketing"><span class="slider"></span></label>
+                </div>
+            </div>
+            <div style="display: flex; gap: 1rem; justify-content: flex-end;">
+                <button id="close-modal" class="btn btn--text">Cancel</button>
+                <button id="save-preferences" class="btn btn--primary">Save Preferences</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4 style="margin-bottom: 1rem;">glassbox.foundation</h4>
+                    <p style="font-size: 0.875rem;">Ethical governance layer for human data and AI. Own your data. Shape the AI. Live better.</p>
+                </div>
+                <div>
+                    <h4 style="font-size: 1rem; margin-bottom: 1rem; color: var(--c-grey);">Resources</h4>
+                    <div style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.875rem;">
+                        <a href="/manifesto/" style="color: var(--c-white); text-decoration: none;">Manifesto</a>
+                        <a href="https://paragraph.com/@glassboxfoundation" style="color: var(--c-white); text-decoration: none;">Paragraph</a>
+                        <a href="https://hackmd.io/@glassbox/privacypolicy" style="color: var(--c-white); text-decoration: none;">Privacy Policy</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 style="font-size: 1rem; margin-bottom: 1rem; color: var(--c-grey);">Connect</h4>
+                    <div style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.875rem;">
+                        <a href="mailto:pawel@acus.systems" style="color: var(--c-white); text-decoration: none;">Contact</a>
+                        <a href="https://github.com/pawel-wyszomirski" style="color: var(--c-white); text-decoration: none;">GitHub</a>
+                    </div>
+                </div>
+            </div>
+            <div style="border-top: 1px solid var(--c-border); margin-top: 2rem; padding-top: 2rem;">
+                <div style="font-size: 0.75rem; color: var(--c-grey);">
+                    &copy; 2026 Glassbox Foundation. All rights reserved.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const banner = document.getElementById('cookie-banner');
+            const modal = document.getElementById('cookie-modal');
+            const acceptBtn = document.getElementById('accept-cookies');
+            const rejectBtn = document.getElementById('reject-cookies');
+            const customizeBtn = document.getElementById('customize-cookies');
+            const savePreferencesBtn = document.getElementById('save-preferences');
+            const closeModalBtn = document.getElementById('close-modal');
+            const analyticsCheckbox = document.getElementById('cookie-analytics');
+            const marketingCheckbox = document.getElementById('cookie-marketing');
+            const COOKIE_CONSENT_KEY = 'glassbox_cookie_consent';
+
+            setTimeout(() => {
+                const consent = localStorage.getItem(COOKIE_CONSENT_KEY);
+                if (!consent) { banner.classList.add('visible'); }
+                else { updateGTM(JSON.parse(consent)); }
+            }, 1000);
+
+            function updateGTM(consent) {
+                gtag('consent', 'update', {
+                    'ad_storage': consent.marketing ? 'granted' : 'denied',
+                    'ad_user_data': consent.marketing ? 'granted' : 'denied',
+                    'ad_personalization': consent.marketing ? 'granted' : 'denied',
+                    'analytics_storage': consent.analytics ? 'granted' : 'denied'
+                });
+            }
+
+            function saveConsent(consent) {
+                localStorage.setItem(COOKIE_CONSENT_KEY, JSON.stringify(consent));
+                banner.classList.remove('visible');
+                modal.classList.remove('visible');
+                updateGTM(consent);
+            }
+
+            acceptBtn.addEventListener('click', () => { saveConsent({ necessary: true, analytics: true, marketing: true }); });
+            rejectBtn.addEventListener('click', () => { saveConsent({ necessary: true, analytics: false, marketing: false }); });
+            customizeBtn.addEventListener('click', () => { modal.classList.add('visible'); banner.classList.remove('visible'); });
+            closeModalBtn.addEventListener('click', () => { modal.classList.remove('visible'); banner.classList.add('visible'); });
+            savePreferencesBtn.addEventListener('click', () => { saveConsent({ necessary: true, analytics: analyticsCheckbox.checked, marketing: marketingCheckbox.checked }); });
+        });
+    </script>
+</body>
+</html>
